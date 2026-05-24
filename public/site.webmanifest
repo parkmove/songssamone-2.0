@@ -1,0 +1,23 @@
+{
+  "name": "참좋은교육감 송영기",
+  "short_name": "송영기",
+  "description": "경남교육, 아이가 먼저다. 경남교육감 후보 송영기의 온라인 정책공약집.",
+  "lang": "ko",
+  "start_url": "/",
+  "display": "minimal-ui",
+  "background_color": "#ffffff",
+  "theme_color": "#111f4f",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
