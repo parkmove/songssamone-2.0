@@ -40,7 +40,6 @@ const NAV_CTA: NavCta[] = [
     num: "04",
     title: "지지선언",
     desc: "송영기와 함께, 한 아이도 포기하지 않는 경남교육.",
-    external: true,
   },
 ];
 
@@ -137,14 +136,12 @@ export default function HomePage() {
                   정책공약 보기
                   <ArrowRight className="h-5 w-5" />
                 </Link>
-                <a
-                  href={WITH_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to={WITH_FORM_URL}
                   className="inline-flex items-center gap-2 rounded-full bg-yellow-brand px-7 py-4 text-base font-black tracking-[-0.01em] text-navy-900 transition-all hover:-translate-y-0.5"
                 >
                   함께하기
-                </a>
+                </Link>
               </div>
 
               <div className="flex items-center gap-3 text-base font-bold text-navy-400">
@@ -318,9 +315,10 @@ export default function HomePage() {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-5xl text-3xl leading-[1.35] font-bold tracking-[-0.02em] text-balance text-navy-900 sm:text-5xl lg:text-6xl"
           >
-            여전히 공교육이 누군가의 꿈과 희망이 되고, 삶을 세우는 첫 번째
-            빛이 되기를 꿈꿉니다. 혁신교육 12년의 길을 소중히 잇되, 경남의
-            아이들이 자기 삶의 주인으로 나아가도록 한 발 더 나아가겠습니다.
+            여전히 공교육이 누군가의 꿈과 희망이 되고, 
+            삶을 세우는 첫 번째 빛이 되기를 꿈꿉니다. 
+            혁신교육 12년의 길을 소중히 잇되, 경남의 아이들이 
+            자기 삶의 주인으로 나아가도록 한 발 더 나아가겠습니다.
           </motion.p>
           <motion.p
             initial={{ opacity: 0 }}
@@ -424,15 +422,13 @@ export default function HomePage() {
             현장의 목소리를 더 깊이 듣고 더 분명한 정책으로 답하겠습니다.
           </motion.p>
           <div className="mt-12 flex flex-wrap gap-3">
-            <a
-              href={WITH_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={WITH_FORM_URL}
               className="inline-flex items-center gap-2 rounded-full bg-yellow-brand px-7 py-4 text-base font-black tracking-[-0.01em] text-navy-900 transition-transform hover:-translate-y-0.5"
             >
               지지선언 함께하기
               <ArrowRight className="h-5 w-5" />
-            </a>
+            </Link>
             <a
               href={PROPOSAL_FORM_URL}
               target="_blank"

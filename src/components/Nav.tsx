@@ -9,7 +9,7 @@ const ITEMS: NavItem[] = [
   { to: "/song", label: "송영기는?" },
   { to: "/manifesto", label: "정책공약" },
   { to: PROPOSAL_FORM_URL, label: "도민제안", external: true },
-  { to: WITH_FORM_URL, label: "함께하기", external: true },
+  { to: WITH_FORM_URL, label: "함께하기" },
 ];
 
 export default function Nav() {

@@ -102,7 +102,7 @@ git push -u origin main
 
 ## 7. 환경 변수
 
-현재 사이트는 환경 변수 없음 (외부 폼 URL은 코드 상수).
+현재 사이트는 환경 변수 없음. `/withsong` 지지선언 카드 생성기는 외부 서버 의존 없이 브라우저 Canvas로 합성하고 Web Share API로 공유합니다.
 
 향후 추가가 필요하면 Cloudflare Pages → **Settings → Environment variables**에 등록.
 
@@ -126,7 +126,8 @@ dist/assets/index-*.js         458.9 kB  gzip 145.3 kB
 
 - [ ] `https://songssam.one/` 200, 로고·인물 사진 정상 표시
 - [ ] `/song`, `/manifesto`, `/terms`, `/privacy` 모두 200
-- [ ] `/proposal`, `/with` 클릭 시 Google Forms 새 탭으로 이동
+- [ ] `/proposal` 클릭 시 Google Forms 새 탭으로 이동
+- [ ] `/withsong` 진입 시 예시 3장 회전, 사진 업로드 시 4:5 / 1:1 카드 합성
 - [ ] 모바일에서 햄버거 메뉴 동작
 - [ ] 카카오톡에 링크 공유 시 OG 미리보기 표시
 - [ ] PWA: iOS Safari "홈화면에 추가" 시 아이콘·이름 정상

@@ -7,6 +7,7 @@ import ProposalPage from "./pages/ProposalPage";
 import WithPage from "./pages/WithPage";
 import TermsPage from "./pages/TermsPage";
 import PrivacyPage from "./pages/PrivacyPage";
+import WithSongPage from "./pages/WithSongPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="with" element={<WithPage />} />
         <Route path="terms" element={<TermsPage />} />
         <Route path="privacy" element={<PrivacyPage />} />
+        <Route path="withsong" element={<WithSongPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

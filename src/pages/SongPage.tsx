@@ -557,7 +557,7 @@ export default function SongPage() {
             transition={{ duration: 0.8, delay: 0.05 }}
             className="mt-3 text-3xl leading-tight font-bold text-navy-900 sm:text-5xl"
           >
-            세 가지 대표공약을 먼저 보십시오.
+            경남교육을 바꿀 송영기의 대표공약
           </motion.h2>
 
           <motion.ol
@@ -616,15 +616,13 @@ export default function SongPage() {
             {...VARIANTS.rise}
             className="mt-12 flex flex-wrap items-center gap-3"
           >
-            <a
-              href={WITH_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={WITH_FORM_URL}
               className="inline-flex items-center gap-2 rounded-full bg-yellow-brand px-7 py-4 text-base font-bold text-navy-900 transition-transform hover:-translate-y-0.5"
             >
               지지선언 함께하기
               <ArrowRight className="h-5 w-5" />
-            </a>
+            </Link>
             <a
               href={PROPOSAL_FORM_URL}
               target="_blank"

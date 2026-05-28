@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import Seo from "../components/Seo";
@@ -369,15 +370,13 @@ export default function ManifestoPage() {
             정책으로 잇겠습니다.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a
-              href={WITH_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={WITH_FORM_URL}
               className="inline-flex items-center gap-2 rounded-full bg-yellow-brand px-7 py-4 text-base font-bold text-navy-900 transition-transform hover:-translate-y-0.5"
             >
               지지선언 함께하기
               <ArrowRight className="h-5 w-5" />
-            </a>
+            </Link>
             <a
               href={PROPOSAL_FORM_URL}
               target="_blank"

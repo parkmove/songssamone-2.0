@@ -1,9 +1,8 @@
 export const SITE_NAME = "참좋은교육감 송영기";
 export const SITE_URL = "https://songssam.one";
 
-/** 외부 지지선언 폼 (Google Forms) — 사이트 내 모든 "함께하기/지지선언" 버튼이 여기로 */
-export const WITH_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSe0Vqy0O_b5U-LiYw5BLayMMU9UJVZfyAbBq3jY3aZlD58nZw/viewform?usp=header";
+/** 사이트 내 모든 "함께하기/지지선언" 버튼이 가는 곳 — /withsong 지지선언 카드 페이지 */
+export const WITH_FORM_URL = "/withsong";
 
 /** 외부 도민제안 폼 (Google Forms) — 사이트 내 모든 "도민제안" 버튼이 여기로 */
 export const PROPOSAL_FORM_URL =

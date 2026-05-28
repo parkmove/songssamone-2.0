@@ -57,7 +57,7 @@ public/
 ## 외부 의존
 
 - 도민제안: `PROPOSAL_FORM_URL` (Google Forms)
-- 지지선언: `WITH_FORM_URL` (Google Forms)
+- 지지선언: `/withsong` (사이트 내부, 외부 의존 없음 — 브라우저 Canvas로 카드 합성, Web Share API로 공유)
 - 폰트: jsdelivr CDN (SUIT Variable, GounBatang)
 
 ## SSOT
