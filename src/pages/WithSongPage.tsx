@@ -31,11 +31,11 @@ const CARD_45: CardSpec = {
   cta: "카드를 SNS에 공유해보세요! 가족, 지인에게 보내주세요!",
   width: 1080,
   height: 1350,
-  photoTop: 386,
+  photoTop: 389,
   photoSize: 485,
   frameUrl: "/withsong-frame-4x5.png",
   fallbackBandY: 1080,
-  filename: "songssamone-withsong-card.png",
+  filename: "songssamone-withsong-card.jpg",
 };
 
 const CARD_11: CardSpec = {
@@ -48,7 +48,7 @@ const CARD_11: CardSpec = {
   photoSize: 1080,
   frameUrl: "/withsong-frame-1x1.png",
   fallbackBandY: 940,
-  filename: "songssamone-withsong-profile.png",
+  filename: "songssamone-withsong-profile.jpg",
 };
 
 const SPECS: CardSpec[] = [CARD_45, CARD_11];
@@ -130,7 +130,8 @@ async function compose(
   return new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
       (b) => (b ? resolve(b) : reject(new Error("이미지 생성 실패"))),
-      "image/png",
+      "image/jpeg",
+      0.9,
     );
   });
 }
@@ -325,7 +326,7 @@ export default function WithSongPage() {
   const share = async (spec: CardSpec) => {
     const c = cards[spec.id];
     if (!c.blob) return;
-    const file = new File([c.blob], spec.filename, { type: "image/png" });
+    const file = new File([c.blob], spec.filename, { type: "image/jpeg" });
     const canShareFile =
       typeof navigator !== "undefined" &&
       typeof navigator.canShare === "function" &&
