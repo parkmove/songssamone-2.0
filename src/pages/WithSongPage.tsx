@@ -1,16 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Download,
-  ImagePlus,
-  Loader2,
-  RotateCcw,
-  Share2,
-} from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ImagePlus, Loader2, RotateCcw, Share2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Cropper, { type Area } from "react-easy-crop";
 import Seo from "../components/Seo";
 
 const MAX_INPUT_BYTES = 12 * 1024 * 1024;
+
+const MOBILE_UA = /iPhone|iPad|iPod|Android/i;
 
 type CardSpec = {
   id: "card45" | "profile11";
@@ -152,6 +148,11 @@ export default function WithSongPage() {
   const [pixelCrop, setPixelCrop] = useState<Area | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const isMobile = useMemo(
+    () =>
+      typeof navigator !== "undefined" && MOBILE_UA.test(navigator.userAgent),
+    [],
+  );
   const [cards, setCards] = useState<Record<CardSpec["id"], CardState>>(() =>
     Object.fromEntries(
       SPECS.map((s) => [
@@ -312,7 +313,7 @@ export default function WithSongPage() {
     setZoom(1);
   };
 
-  const download = (spec: CardSpec) => {
+  const downloadFallback = (spec: CardSpec) => {
     const c = cards[spec.id];
     if (!c.url) return;
     const a = document.createElement("a");
@@ -325,7 +326,7 @@ export default function WithSongPage() {
 
   const share = async (spec: CardSpec) => {
     const c = cards[spec.id];
-    if (!c.blob) return;
+    if (!c.blob || !c.url) return;
     const file = new File([c.blob], spec.filename, { type: "image/jpeg" });
     const canShareFile =
       typeof navigator !== "undefined" &&
@@ -343,7 +344,7 @@ export default function WithSongPage() {
         if (e instanceof Error && e.name === "AbortError") return;
       }
     }
-    download(spec);
+    downloadFallback(spec);
   };
 
   return (
@@ -458,13 +459,14 @@ export default function WithSongPage() {
                 hasUploaded={hasUploaded}
                 busy={busy}
                 celebrate={celebrate && spec.id === "card45"}
+                isMobile={isMobile}
                 onShare={() => share(spec)}
-                onDownload={() => download(spec)}
               />
             ))}
           </div>
         </div>
       </section>
+
     </>
   );
 }
@@ -482,8 +484,8 @@ function CardPreview({
   hasUploaded,
   busy,
   celebrate,
+  isMobile,
   onShare,
-  onDownload,
 }: {
   spec: CardSpec;
   state: CardState;
@@ -493,8 +495,8 @@ function CardPreview({
   hasUploaded: boolean;
   busy: boolean;
   celebrate: boolean;
+  isMobile: boolean;
   onShare: () => void;
-  onDownload: () => void;
 }) {
   const ready = hasUploaded && Boolean(state.url) && !busy;
   const showUser = hasUploaded && Boolean(state.url);
@@ -572,25 +574,23 @@ function CardPreview({
           <Celebration show={celebrate} />
         </div>
 
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-5">
           <button
             type="button"
             onClick={onShare}
             disabled={!ready}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-navy-900 px-6 py-4 text-base font-bold text-white transition-colors hover:bg-navy-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy-900 px-6 py-4 text-base font-bold text-white transition-colors hover:bg-navy-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Share2 className="h-5 w-5" />
             공유하기
           </button>
-          <button
-            type="button"
-            onClick={onDownload}
-            disabled={!ready}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border-2 border-navy-200 px-6 py-4 text-base font-bold text-navy-900 transition-colors hover:border-navy-400 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Download className="h-5 w-5" />
-            이미지 저장
-          </button>
+          {isMobile && (
+            <p className="mt-3 text-center text-sm leading-relaxed text-navy-500">
+              공유 시트에서 <strong className="text-navy-900">카카오톡 → 나에게
+              보내기</strong>를 누르시면 카드를 저장하고 친구에게 다시 보내실 수
+              있어요.
+            </p>
+          )}
         </div>
       </div>
     </div>
